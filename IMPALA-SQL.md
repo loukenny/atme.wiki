@@ -105,10 +105,10 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
 ### Correlated subquery
 * 결과값을 내기 위해 외부 쿼리의 값을 사용
 * re-run for every row generated in the final data set
-* used for advanced joining, filtering and evaluating data
-①
+* used for advanced joining, filtering and evaluating data  
+①  
 <img src="https://user-images.githubusercontent.com/53359899/61991026-8335f080-b085-11e9-997f-340b7273f18e.PNG" width="500"><br>
-②
+②  
 <img src="https://user-images.githubusercontent.com/53359899/61991027-84ffb400-b085-11e9-863d-4e6550797177.PNG" width="500"><br>
 ① = ②, WHERE 절 서브쿼리만 차이
   
