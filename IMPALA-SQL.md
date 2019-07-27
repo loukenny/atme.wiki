@@ -52,6 +52,7 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
                      THEN id END) AS away_wins
    FROM match
    GROUP BY season;
+
 ▷ SUM
    SELECT season,
           SUM(CASE WHEN hometeam_id = 8650
@@ -61,6 +62,7 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
    FROM match
    GROUP BY season;
 → ELSE 경우는 자동으로 NULL
+
 ▷ AVG
    SELECT season,
           ROUND(AVG(CASE WHEN hometeam_id = 8650
@@ -69,6 +71,7 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
                          THEN away_goal END), 2) AS away_goals
    FROM match
    GROUP BY season;
+
 ▷ Percentages w CASE & AVG ***
    SELECT season,
           ROUND(AVG(CASE WHEN hometeam_id = 8455 AND home_goal > away_goal THEN 1
