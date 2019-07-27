@@ -125,7 +125,20 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
 ### Window Function 종류  
 [참고](http://www.gurubee.net/lecture/2382)
 * Window 함수 OVER 문구가 키워드로 필수 포함
-  * OVER; 관련 창 함수를 적용하기 전에 행 집합의 분할과 순서를 결정합니다. 즉, OVER 절은 쿼리 결과 집합 내의 창 또는 사용자 지정 행 집합을 정의합니다. 그런 다음 창 함수가 창의 각 행에 대한 값을 계산
+  * OVER; 관련 창 함수를 적용하기 전에 행 집합의 분할과 순서를 결정함. 즉, OVER 절은 쿼리 결과 집합 내의 창 또는 사용자 지정 행 집합을 정의함. 그런 다음 창 함수가 창의 각 행에 대한 값을 계산 → `ORDER BY`, `GROUP BY` 역할
+* Sliding Window?
+<img src="https://user-images.githubusercontent.com/53359899/61992883-0a439280-b09f-11e9-91a2-21edf743f966.PNG" width="500"><br> 
+~~~
+- Sliding Window
+  ROWS BETWEEN <start> AND <finish>
+
+- specifying keywords in <start>, <finish>
+  PRECEDING 
+  FOLLOWING 위의 둘, 행의 갯수 구체화
+  UNBOUNDED PRECEDING
+  UNBOUNDED FOLLOWING  위의 둘, 모든 행의 갯수를 포함해라
+  CURRENT ROW 현재 행에서 계산을 멈추고 싶다
+~~~
   
 | 구분                         | 종류                  |  
 | ---------------------------- | --------------------- |
@@ -136,6 +149,10 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
   
 ### 사용 예시
 [참고](https://javaexpert.tistory.com/503)  
+* PARTITION BY 는 여러개 행을 함께 사용할 수 있음
+  * OVER(PARTITION BY col1, col2 ...)  
+* Can partition aggregate calculations, ranks, etc
+  
 COUNT(*)OVER() : 전체행 카운트   
 COUNT(*)OVER(PARTITION BY 컬럼) : 그룹단위로 나누어 카운트  
   
