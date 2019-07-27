@@ -1,5 +1,5 @@
-## FUNCTIONS
-### CASE WHEN
+# FUNCTIONS
+## CASE WHEN
 * Categorizing data; SELECT Clause
   
 <img src="https://user-images.githubusercontent.com/53359899/61989725-b3be6000-b06e-11e9-96bb-a6878bec6c3c.PNG" width="500"><br>
@@ -84,25 +84,81 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
   
 *** 
 ## Impala Date and Time Functions
-* only `timestamp`
-`now()`
-`add_months(timestamp date, int months)`
-`adddate(timestamp startdate, int days)`
-`date_add(timestamp startdate, int days)`
-`date_part(string, timestamp)`
-`date_sub(timestamp startdate, int days)`
-`datediff(timestamp enddate, timestamp startdate)`
-`day(timestamp date)`
-`dayname(timestamp date)`
-`dayofweek(timestamp date)`
-`dayofyear(timestamp date)`
-`days_add(timestamp startdate, int days)`
-`days_sub(timestamp startdate, int days)`
-`extract(timestamp, string unit)`
+* date data type은 `timestamp` 형태만 지원  
+`now()`  
+`add_months(timestamp date, int months)`  
+`adddate(timestamp startdate, int days)`  
+`date_add(timestamp startdate, int days)`  
+`date_part(string, timestamp)`  
+`date_sub(timestamp startdate, int days)`  
+`datediff(timestamp enddate, timestamp startdate)`  
+`day(timestamp date)`  
+`dayname(timestamp date)`  
+`dayofweek(timestamp date)`  
+`dayofyear(timestamp date)`  
+`days_add(timestamp startdate, int days)`  
+`days_sub(timestamp startdate, int days)`  
+`extract(timestamp, string unit)`  
 ~~~
   extract(year from now());
   extract(now(), "year");
 ~~~
-`from_timestamp(datetime timestamp, pattern string)`
-`from_unixtime(bigint unixtime[, string format])`
-...
+`from_timestamp(datetime timestamp, pattern string)`  
+`from_unixtime(bigint unixtime[, string format])`  
+...  
+   
+***
+## Window Functions
+* Perform calculations on an already generated result set (a window)
+* Processed after every part of query except `ORDER BY`
+  * uses info in result set rather than database
+* Window 함수는 다른 함수와 달리 중첩해서 사용 불가, 서브쿼리에서는 사용 가능
+* Use with _aggregate calculations_ w/o having to `GROUP BY`
+  * similar to subqueries in `SELECT`
+  * running totals, rankings, moving avg
+① = ②  
+① 서브쿼리 사용  
+<img src="https://user-images.githubusercontent.com/53359899/61992372-4de6ce00-b098-11e9-8347-03051f0e5793.PNG" width="500"><br> 
+② 윈도우 함수 사용  
+<img src="https://user-images.githubusercontent.com/53359899/61992374-50e1be80-b098-11e9-91ac-405cb1573c11.PNG" width="500"><br> 
+  
+### Window Function 종류  
+[참고](http://www.gurubee.net/lecture/2382)
+* Window 함수 OVER 문구가 키워드로 필수 포함
+  * OVER; 관련 창 함수를 적용하기 전에 행 집합의 분할과 순서를 결정합니다. 즉, OVER 절은 쿼리 결과 집합 내의 창 또는 사용자 지정 행 집합을 정의합니다. 그런 다음 창 함수가 창의 각 행에 대한 값을 계산
+  
+| 구분                         | 종류                  |  
+| ---------------------------- | --------------------- |
+| 순위(RANK) 관련               | `RANK`, `DENSE_RANK`, `ROW_NUMBER `|	
+| 집계(AGGREGATE) 관련          | `SUM`, `MAX`, `MIN`, `AVG`, `COUNT `|
+| 그룹 내 비율 관련 함수         | `CUME_DIST`, `PERCENT_RANK`, `NTILE`, `RATIO_TO_REPORT `|
+| 선형분석을 포함한 통계분석 함수 | `CORR`, `COVAR_POP`, `COVAR_SAMP`, `STDDEV`, `STDDEV_POP`, `STDDEV_SAMP`, `VARIANCE`, `VAR_POP`, `VAR_SAMP`, `REGR_(LINEAR REGRESSION)`, `REGR_SLOPE`, `REGR_INTERCEPT`, `REGR_COUNT`, `REGR_R2`, `REGR_AVGX`, `REGR_AVGY`, `REGR_SXX`, `REGR_SYY`, `REGR_SXY `|
+  
+### 사용 예시
+[참고](https://javaexpert.tistory.com/503)  
+COUNT(*)OVER() : 전체행 카운트   
+COUNT(*)OVER(PARTITION BY 컬럼) : 그룹단위로 나누어 카운트  
+  
+MAX(컬럼)OVER() : 전체행 중에 최고값  
+MAX(컬럼)OVER(PARTITION BY 컬럼) : 그룹내 최고값  
+ 
+MIN(컬럼)OVER() : 전체행 중에 최소값  
+MIN(컬럼)OVER(PARTITION BY 컬럼) : 그룹내 최소값  
+  
+SUM(컬럼)OVER() : 전체행 합  
+SUM(컬럼)OVER(PARTITION BY 컬럼) : 그룹내 합  
+  
+AVG(컬럼)OVER() : 전체행 평균  
+AVG(컬럼)OVER(PARTITION BY 컬럼) : 그룹내 평균  
+  
+STDDEV(컬럼)OVER() : 전체행 표준편차  
+STDDEV(컬럼)OVER(PARTITION BY 컬럼) : 그룹내 표준편차  
+  
+RATIO_TO_REPORT(컬럼)OVER() : 현재행값/SUM(전체행값), % 나타낼 때 *100  
+RATIO_TO_REPORT(컬럼)OVER(PARTITION BY 컬럼) : 현재행값 / SUM(그룹행값), % 나타낼 때 *100  
+  
+### Analytic Function
+* 집계함수 vs 분석함수
+  - 집계함수는 그룹별 최대, 최소, 합계, 평균, 건수 구할 때, 그룹별 1개 행 반환  
+  - 분석함수는 그룹단위로 값을 계산한다는 점에서 집계함수와 유사하지만, 그룹마다가 아니라 결과Set의 각 행마다 집계결과를 보여준다는 점에서 집계함수와 상당한 차이  
+  - 분석함수는 그룹별 계산결과를 각 행마다 보여줌
