@@ -65,11 +65,15 @@
 ~~~
   
 ### Common Table Expressions (CTEs)
+* excuted once, improves query performance
+  * CTE is then stored in memory
+* referencing other CTEs
+* referencing itself `SELF JOIN`
 <img src="https://user-images.githubusercontent.com/53359899/61991735-bb423100-b08f-11e9-8508-4ff4573c5216.PNG" width="500"><br>
 ① = ②   
 ①  
 <img src="https://user-images.githubusercontent.com/53359899/61991768-1116d900-b090-11e9-9510-6a42dcacb8e3.PNG" width="500"><br>
-② CTE 사용한 경우
+② CTE 사용한 경우  
 <img src="https://user-images.githubusercontent.com/53359899/61991769-12480600-b090-11e9-80dc-d743af8fdbf2.PNG" width="500"><br>
 * 2개 이상 CTE 활용할 경우
 <img src="https://user-images.githubusercontent.com/53359899/61991799-77036080-b090-11e9-9c58-99f17ec9a593.PNG" width="500"><br>
