@@ -1,5 +1,5 @@
 ## FUNCTIONS
-### (fx) CASE WHEN
+### CASE WHEN
 * Categorizing data; SELECT Clause
   
 <img src="https://user-images.githubusercontent.com/53359899/61989725-b3be6000-b06e-11e9-96bb-a6878bec6c3c.PNG" width="500"><br>
@@ -82,5 +82,27 @@ WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시
    GROUP BY season;
 ~~~
   
-  
 *** 
+## Impala Date and Time Functions
+* only `timestamp`
+`now()`
+`add_months(timestamp date, int months)`
+`adddate(timestamp startdate, int days)`
+`date_add(timestamp startdate, int days)`
+`date_part(string, timestamp)`
+`date_sub(timestamp startdate, int days)`
+`datediff(timestamp enddate, timestamp startdate)`
+`day(timestamp date)`
+`dayname(timestamp date)`
+`dayofweek(timestamp date)`
+`dayofyear(timestamp date)`
+`days_add(timestamp startdate, int days)`
+`days_sub(timestamp startdate, int days)`
+`extract(timestamp, string unit)`
+~~~
+  extract(year from now());
+  extract(now(), "year");
+~~~
+`from_timestamp(datetime timestamp, pattern string)`
+`from_unixtime(bigint unixtime[, string format])`
+...
