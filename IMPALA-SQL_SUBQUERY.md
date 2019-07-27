@@ -15,9 +15,16 @@
 * return info - scalar quantities, list, table
   
 ### Correlated subquery
-* 결과값을 내기 위해 외부 쿼리의 값을 사용
+* 메인쿼리의 값을 서브쿼리가 사용하고, 서브쿼리의 값을 받아서 메인쿼리가 계산하는 구조의 쿼리
 * re-run for every row generated in the final data set
-* used for advanced joining, filtering and evaluating data  
+* used for advanced joining, filtering and evaluating data
+      
+| Simple                              | Correlated                                      |  
+| ----------------------------------- | ----------------------------------------------- |  
+| extracting, structuring, filtering  | can't be extracted on its own                   |  
+| run _independently_from the main q  | _dependent_ on the main q to excute             |  
+| evaluated once in the whole q       | evaluated in loops, ***signif slows down q runtime*** |
+   
 ①  
 <img src="https://user-images.githubusercontent.com/53359899/61991026-8335f080-b085-11e9-997f-340b7273f18e.PNG" width="500"><br>
 ②  
