@@ -31,6 +31,10 @@
 <img src="https://user-images.githubusercontent.com/53359899/61991027-84ffb400-b085-11e9-863d-4e6550797177.PNG" width="500"><br>
 ① = ②, WHERE 절 서브쿼리만 차이
   
+### Nested subquery
+* can be correlated or uncorrelated or combination of the a two
+* can reference info from the outer subquery or main query
+  
 ### Set Operator
  UNION | UNION ALL | INTERSECT | MINUS
  ----- | --------- | --------- | -----
