@@ -11,7 +11,7 @@
 ![KakaoTalk_20190725_021952689](https://user-images.githubusercontent.com/53359899/61989555-59240480-b06c-11e9-8a4c-b7e5955ec729.png)  
 → `LEFT JOIN`, `NOT EXISTS` as a `MINUS`
 
-### Subquery as Column
+### Subquery as a Column
 ~~~
 ① = ②
 ①
