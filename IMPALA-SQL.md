@@ -1,5 +1,5 @@
 # IMPALA SQL 문법
-***
+  
 ## SUBQUERY
 = nested query
   
