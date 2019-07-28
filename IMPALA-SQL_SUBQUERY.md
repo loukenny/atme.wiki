@@ -8,14 +8,25 @@
   * `SELECT 절`
      * need to return a _***single value***_
      * mathematical calculations
+     * 하나의 열로서도 사용가능
   * `FROM 절` 더 복잡한 결과 반환을 원할 때, 여러개 가능(alias, join)
      * restructure & transform
      * aggregates of aggregates
   * `WHERE 절` 오직 1개의 열만 반환할 수 있음
 * return info - scalar quantities, list, table
   
+### Uncorrelated subquery
+* s-q _does not contain_ a reference to the _outer query_
+* s-q can run independently of the outer query
+* commonly found w `WHERE`, `FROM`
+* s-q executes only once and returns the results to the outer query
+  
 ### Correlated subquery
-* 메인쿼리의 값을 서브쿼리가 사용하고, 서브쿼리의 값을 받아서 메인쿼리가 계산하는 구조의 쿼리
+* s-q _contains_ a reference to the _outer query_
+* s-q cannot run independently of the outer query
+* commonly found w `WHERE`, `SELECT`
+* s-q executes only once and returns the results to the outer query
+* 메인쿼리의 값을 서브쿼리가 사용하고, 서브쿼리의 값을 받아서 메인쿼리가 계산하는 구조의 쿼리, 쿼리 처리 시간이 걸리기 때문에 `INNER JOIN` 사용 고려
 * re-run for every row generated in the final data set
 * used for advanced joining, filtering and evaluating data
       
