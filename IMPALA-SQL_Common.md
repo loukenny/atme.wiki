@@ -1,7 +1,11 @@
+# Logical Processing Order
+  
+![logical processing order](https://user-images.githubusercontent.com/53359899/62003067-c22e7980-b14b-11e9-8f52-c9dc8ddfba3d.PNG)
+  
+***
 # Differentiating Techniques
 서로 유사한 기능을 하는 다음 세 가지 경우
 ## Techniques
-***
 ### Joins
 * Combine _2+ tables_
   * simple operations/aggregations
@@ -25,7 +29,6 @@
   * useful when dealing w _large number of pieces_, _summary table_
   * ex) How did the marketing, sales, growth, engineering teams perform on key metrics?
   
-***
 ## Which do I use?
 * Depends on your database/question
   * use and reuse your queries
