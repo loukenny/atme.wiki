@@ -1,4 +1,4 @@
-## SUBQUERY
+# SUBQUERY
 [SQL Style Guide](https://www.sqlstyle.guide/)
 * nested query, useful for intermediary transformations
 * subquery is processed before the main query
@@ -15,7 +15,7 @@
   * `WHERE 절` 오직 1개의 열만 반환할 수 있음
 * return info - scalar quantities, list, table
   
-### Uncorrelated subquery
+## Uncorrelated subquery
 * s-q _does not contain_ a reference to the _outer query_
 * s-q can run independently of the outer query
 * commonly found w `WHERE`, `FROM`
@@ -42,11 +42,11 @@
 <img src="https://user-images.githubusercontent.com/53359899/61991027-84ffb400-b085-11e9-863d-4e6550797177.PNG" width="500"><br>
 ① = ②, WHERE 절 서브쿼리만 차이
   
-### Nested subquery
+## Nested subquery
 * can be correlated or uncorrelated or combination of the a two
 * can reference info from the outer subquery or main query
   
-### Set Operator
+## Set Operator
  UNION | UNION ALL | INTERSECT | MINUS
  ----- | --------- | --------- | -----
    O   |     O     |     X     |   X
@@ -54,7 +54,7 @@
 ![KakaoTalk_20190725_021952689](https://user-images.githubusercontent.com/53359899/61989555-59240480-b06c-11e9-8a4c-b7e5955ec729.png)  
 → `LEFT JOIN`, `NOT EXISTS` as a `MINUS`
 
-### Subquery as a Column
+## Subquery as a Column
 ~~~
 ① = ②
 ①
@@ -75,7 +75,7 @@
    LIMIT 9;
 ~~~
   
-### Common Table Expressions (CTEs)
+## Common Table Expressions (CTEs)
 * excuted once, improves query performance
   * CTE is then stored in memory
 * referencing other CTEs
@@ -88,3 +88,78 @@
 <img src="https://user-images.githubusercontent.com/53359899/61991769-12480600-b090-11e9-80dc-d743af8fdbf2.PNG" width="500"><br>
 * 2개 이상 CTE 활용할 경우
 <img src="https://user-images.githubusercontent.com/53359899/61991799-77036080-b090-11e9-9c58-99f17ec9a593.PNG" width="500"><br>
+  
+## 
+ways to determine whether data in one table is present, or absent, in a related table
+IN, EXISTS는 동일한 결과를 보여줌에도 불구하고 EXISTS가 더 좋은 성능, 단순히 특정 칼럼의 값을 이용할 때에는 IN을 이용, 서브쿼리를 이용할 때는 EXISTS 사용해야 성능이 더 좋음
+  
+### IN & EXISTS   
+* `IN()` 
+  * () ← 특정 값 or 서브쿼리
+  * collects all the results from a s-q before passing to the outer query
+  * One major issue with using NOT IN is the way it handles NULL values 
+     * if the columns in the s-q, being evaluated for a non-match, contain NULL values, no results are returned
+~~~
+SELECT WorldBankRegion,
+          CountryName,
+          Capital
+FROM Nations 
+WHERE Capital NOT IN (SELECT NearestPop
+     		        FROM Earthquakes
+                       WHERE NearestPop IS NOT NULL)
+~~~
+  
+* `EXISTS()`
+  * () ← only 서브쿼리
+  * will stop searching the s-q when the condition is TRUE
+~~~
+SELECT TeamName,
+       TeamCode,   
+	City
+FROM Teams AS t
+WHERE EXISTS
+      (SELECT 1  ----- 존재 하면 1을 뽑아라  
+	FROM Earthquakes AS e 	  
+	WHERE t.City = e.NearestPop);
+~~~
+  
+### INTERSECT & EXCEPT
+* `INTERSECT`
+  * checks for presence
+* `EXCEPT`
+  * checks for absence
+advantage) great for data interrogation  
+           remove duplicates from the returned 
+disadvantage) the number and order of columns in the SELECT statement must be the same btwn queries
+  
+### EXISTS & NOT EXISTS
+both of these operators use a s-q in the WHERE filter condition
+* `EXISTS`
+  * checks for presence
+* `NOT EXISTS`
+  * checks for absence
+advantage) advantage over INTERSECT and EXCEPT  
+	   s-q will stop searching as soon as it evaluates to TRUE  
+           results can contain any column from the outer query, and in any order
+disadvantage) results can only contain columns from the outer query
+              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN
+  
+### IN & NOT IN
+* `IN`
+  * checks for presence
+* `NOT IN`
+  * checks for absence
+advantage) advantage over INTERSECT and EXCEPT
+           results can contain any column from the outer query, and in any order
+disadvantage) results can only contain columns from the outer query
+              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN  
+	      NO RESULTS RETURNED because of the way NOT IN handles NULLS in the s-q  
+ 
+### JOIN & exclusive LOJ
+* `INNER JOIN`
+  * checks for presence
+* `exclusive LEFT OUTER JOIN`
+  * checks for absence
+advantage) results can contain any column, from all joined queries, in any order  
+           → compred to EXISTS NOT EXISTS IN NOT IN, the results are restricted to columns from the outer query only  
+disadvantage) exclusive LOJ requires to add the IS NULL as a WHERE filter condition
