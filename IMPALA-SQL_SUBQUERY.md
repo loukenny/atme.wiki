@@ -89,16 +89,16 @@
 * 2개 이상 CTE 활용할 경우
 <img src="https://user-images.githubusercontent.com/53359899/61991799-77036080-b090-11e9-9c58-99f17ec9a593.PNG" width="500"><br>
   
-## 
+## Presence & Absence
 ways to determine whether data in one table is present, or absent, in a related table
 IN, EXISTS는 동일한 결과를 보여줌에도 불구하고 EXISTS가 더 좋은 성능, 단순히 특정 칼럼의 값을 이용할 때에는 IN을 이용, 서브쿼리를 이용할 때는 EXISTS 사용해야 성능이 더 좋음
   
 ### IN & EXISTS   
 * `IN()` 
-  * () ← 특정 값 or 서브쿼리
-  * collects all the results from a s-q before passing to the outer query
-  * One major issue with using NOT IN is the way it handles NULL values 
-     * if the columns in the s-q, being evaluated for a non-match, contain NULL values, no results are returned
+  * () ← 특정 값 or 서브쿼리  
+  * collects all the results from a s-q before passing to the outer query  
+  * One major issue with using NOT IN is the way it handles NULL values   
+     * if the columns in the s-q, being evaluated for a non-match, contain NULL values, no results are returned  
 ~~~
 SELECT WorldBankRegion,
           CountryName,
@@ -110,8 +110,8 @@ WHERE Capital NOT IN (SELECT NearestPop
 ~~~
   
 * `EXISTS()`
-  * () ← only 서브쿼리
-  * will stop searching the s-q when the condition is TRUE
+  * () ← only 서브쿼리  
+  * will stop searching the s-q when the condition is TRUE  
 ~~~
 SELECT TeamName,
        TeamCode,   
@@ -125,41 +125,41 @@ WHERE EXISTS
   
 ### INTERSECT & EXCEPT
 * `INTERSECT`
-  * checks for presence
+  * checks for presence  
 * `EXCEPT`
-  * checks for absence
-advantage) great for data interrogation  
-           remove duplicates from the returned 
-disadvantage) the number and order of columns in the SELECT statement must be the same btwn queries
+  * checks for absence  
+advantage) great for data interrogation    
+           remove duplicates from the returned   
+disadvantage) the number and order of columns in the SELECT statement must be the same btwn queries  
   
 ### EXISTS & NOT EXISTS
 both of these operators use a s-q in the WHERE filter condition
 * `EXISTS`
-  * checks for presence
+  * checks for presence  
 * `NOT EXISTS`
-  * checks for absence
-advantage) advantage over INTERSECT and EXCEPT  
-	   s-q will stop searching as soon as it evaluates to TRUE  
-           results can contain any column from the outer query, and in any order
-disadvantage) results can only contain columns from the outer query
-              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN
+  * checks for absence  
+advantage) advantage over INTERSECT and EXCEPT    
+	   s-q will stop searching as soon as it evaluates to TRUE    
+           results can contain any column from the outer query, and in any order  
+disadvantage) results can only contain columns from the outer query  
+              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN  
   
 ### IN & NOT IN
 * `IN`
   * checks for presence
 * `NOT IN`
-  * checks for absence
-advantage) advantage over INTERSECT and EXCEPT
-           results can contain any column from the outer query, and in any order
-disadvantage) results can only contain columns from the outer query
-              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN  
-	      NO RESULTS RETURNED because of the way NOT IN handles NULLS in the s-q  
+  * checks for absence  
+advantage) advantage over INTERSECT and EXCEPT  
+           results can contain any column from the outer query, and in any order  
+disadvantage) results can only contain columns from the outer query  
+              → restricting results to columns from the outer query only is also a disadvantage, compared to a JOIN    
+	      NO RESULTS RETURNED because of the way NOT IN handles NULLS in the s-q    
  
-### JOIN & exclusive LOJ
-* `INNER JOIN`
-  * checks for presence
-* `exclusive LEFT OUTER JOIN`
-  * checks for absence
-advantage) results can contain any column, from all joined queries, in any order  
-           → compred to EXISTS NOT EXISTS IN NOT IN, the results are restricted to columns from the outer query only  
-disadvantage) exclusive LOJ requires to add the IS NULL as a WHERE filter condition
+### JOIN & exclusive LOJ  
+* `INNER JOIN`  
+  * checks for presence  
+* `exclusive LEFT OUTER JOIN`  
+  * checks for absence  
+advantage) results can contain any column, from all joined queries, in any order    
+           → compred to EXISTS NOT EXISTS IN NOT IN, the results are restricted to columns from the outer query only    
+disadvantage) exclusive LOJ requires to add the IS NULL as a WHERE filter condition  
