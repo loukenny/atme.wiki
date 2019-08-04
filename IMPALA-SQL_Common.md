@@ -16,7 +16,7 @@
 * `HAVING` numeric filter on grouped or aggregated rows
   * Don't use HAVING to filter individual or ungrouped rows
   * 개별 행에 대에 HAVING 조건을 걸 경우 쿼리 처리 시간이 많이 걸림  
-<img src="https://user-images.githubusercontent.com/53359899/62008106-6cc88b80-b190-11e9-958b-10693341ceff.PNG" width="500"><br> 
+<img src="https://user-images.githubusercontent.com/53359899/62008106-6cc88b80-b190-11e9-958b-10693341ceff.PNG" width="650"><br> 
 → 이 방식으로 HAVING 사용할 경우, should filter the individual rows after grouping, unnecessarily tying up resources and potentially increasing the time it takes for a run
 
   
