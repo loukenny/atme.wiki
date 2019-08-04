@@ -4,7 +4,7 @@
 
 ## WHERE → SELECT
 * Calculations on columns in the WHERE filter condition could increase query times
-* Applying functions to columns in the WHERE filter condition could increase query times
+* Applying functions to columns in the WHERE filter condition could increase query times  
 같은 결과 but 처리속도 ① < ②,  ① is proper method  
 ① TotalRebounds 칼럼에 대해서만 WHERE 필터가 적용되는 반면,  
 <img src="https://user-images.githubusercontent.com/53359899/62008064-e449eb00-b18f-11e9-9a9b-2a13d09d5f11.PNG" width="500"><br>
