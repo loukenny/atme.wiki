@@ -2,6 +2,45 @@
 
 <img src="https://user-images.githubusercontent.com/53359899/62003067-c22e7980-b14b-11e9-8f52-c9dc8ddfba3d.PNG" width="400"><br>  
 
+***
+## Categories of data types
+- Exact numerics; Integers, numbers w/o a decimal point
+  - Whole numbers
+    - smallint
+    - tinyint
+    - int
+    -bigint
+  		
+  - Decimal numbers
+    - numeric
+    - decimal
+    - money
+    - smallmoney
+  
+  - Approximate numerics; don't store exact numbers, store approximate numeric values instead, avoid using them in the WHERE clause
+    - Float
+    - Real
+  
+  - Date and time
+    - time
+    - date
+    - samalldatetime
+    - datetime	
+    
+  - Character strings(ASCII - store strings w ENG characters)
+    - char
+    - varchar
+    - text
+  
+  - Unicode character strings(non-ASCII - store strings w ALL LANGUAGE words)
+    - nchar
+    - nvarchar
+    - ntext
+    
+  - Binary strings
+  - Other data types
+***
+
 ## WHERE → SELECT
 * Calculations on columns in the WHERE filter condition could increase query times
 * Applying functions to columns in the WHERE filter condition could increase query times  
