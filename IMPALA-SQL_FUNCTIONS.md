@@ -126,7 +126,7 @@ WHERE 절에서 CASE WHEN 구문에 _**END IS NOT NULL**_ 명시
 [참고](http://www.gurubee.net/lecture/2382)
 * Window 함수 OVER 문구가 키워드로 필수 포함
   * OVER; 관련 창 함수를 적용하기 전에 행 집합의 분할과 순서를 결정함. 즉, OVER 절은 쿼리 결과 집합 내의 창 또는 사용자 지정 행 집합을 정의함. 그런 다음 창 함수가 창의 각 행에 대한 값을 계산 → `ORDER BY`, `GROUP BY` 역할
-* Sliding Window?
+* Sliding Window?  
 <img src="https://user-images.githubusercontent.com/53359899/61992883-0a439280-b09f-11e9-91a2-21edf743f966.PNG" width="500"><br> 
 ~~~
 - Sliding Window
