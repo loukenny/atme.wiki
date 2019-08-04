@@ -33,7 +33,7 @@ WHERE (awayteam_id = 8634 OR hometeam_id = 8634)
 필터로 사용하면서 결과값에서 보기 원하지 않는 데이터를 거를 수 있음
   
 <img src="https://user-images.githubusercontent.com/53359899/61989957-7956c200-b072-11e9-967f-2b9b41ee69cd.PNG" width="500"><br> 
-WHERE 절에서 CASE WHEN 구문에 END IS NOT NULL 명시 
+WHERE 절에서 CASE WHEN 구문에 _**END IS NOT NULL**_ 명시 
   
 * Aggregating data
   * CASE WHEN with COUNT
