@@ -105,7 +105,25 @@ WHERE 절에서 CASE WHEN 구문에 _**END IS NOT NULL**_ 명시
 ~~~
 `from_timestamp(datetime timestamp, pattern string)`  
 `from_unixtime(bigint unixtime[, string format])`  
-...  
+...
+  
+* How to Convert data type?
+to compare two values, they need to be of the _**same type**_
+정수와 소수를 비교할때도 마찬가지
+  * (IMPLICIT) SQL Server converts _**AUTOMATICALLY**_, behind the scenes
+    * For comparing two values in SQL Server, they need to have the same data type.
+    * If the data types are different, SQL Server implicitly converts one type to another, based on data type precedence.
+    * The data type with the lower precedence is converted to the data type with the higher precedence.
+  
+  * (EXPLICIT) developer explicitly converts the data, performed w _**FUCTIONS**_ `CAST()` & `CONVERT()`
+    * `CAST(exptression AS data_type [(length)])` 
+<img src="https://user-images.githubusercontent.com/53359899/62422253-57041a80-b6ea-11e9-8906-bb5d0cc26663.PNG" width="500"><br> 
+    * `CONVERT(data_type [(length)], expression [, style])` 
+<img src="https://user-images.githubusercontent.com/53359899/62422254-579cb100-b6ea-11e9-9d8c-1f932f491f0b.PNG" width="500"><br> 
+  
+  * Data type precedence
+<img src="https://user-images.githubusercontent.com/53359899/62422273-9894c580-b6ea-11e9-86f3-f7f83ee55c54.PNG" width="500"><br> 
+<img src="https://user-images.githubusercontent.com/53359899/62422272-97fc2f00-b6ea-11e9-8321-3b0bbc4f7add.PNG" width="500"><br> 
    
 ***
 ## Window Functions
